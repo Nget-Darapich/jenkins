@@ -1,0 +1,19 @@
+pipeline {
+    agent { label 'linux-agent' } 
+    stages {
+        stage('Clone') {
+            checkout scm
+        }
+        stage('Prepare configuration') {
+            sh 'cp .env.example .env' 
+        }
+        stage('Install dependencies') {
+            sh 'composer install' 
+            sh 'npm install' 
+            sh 'php artisan key:generate' 
+        }
+        stage('Run tests') {
+            sh 'php artisan test' 
+        }
+    }
+}
